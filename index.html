@@ -104,8 +104,8 @@
   let bootData = {};
 
   function persist() {
-    if (!bootData.__host) save(K_CARD, { nums: state.card, marks: state.marks });
-    else save(K_HOST, { called: state.called, last: state.last });
+    if (!bootData.__host) return;   // การ์ดผู้เล่นไม่เก็บค้าง: รีเฟรชแล้วสุ่มใหม่
+    save(K_HOST, { called: state.called, last: state.last });
     window.claude?.hot?.snapshot(() => ({ card: state.card, marks: state.marks, called: state.called, last: state.last }));
   }
 
@@ -123,7 +123,7 @@
       ).join('')}</div>
       <div class="meta"><span>การ์ดเลขที่ <span class="code">#${codeOf(state.card)}</span></span><span>ครบ ${lineCount} แถว</span></div>
       <div class="banner${lineCount ? ' show' : ''}">🎉 BINGO! ยกมือบอกพิธีกรเลย 🎉</div>
-      <p class="hint">การ์ดนี้เป็นของคุณคนเดียว รีเฟรชแล้วยังได้ใบเดิม</p>`;
+      <p class="hint">การ์ดนี้เป็นของคุณคนเดียว ถ้ารีเฟรชหน้า จะได้การ์ดใบใหม่</p>`;
     app.querySelectorAll('.cell').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i; state.marks[i] = !state.marks[i]; persist(); renderPlayer();
     }));
@@ -187,10 +187,9 @@
       state.called = h.called || []; state.last = h.last ?? null;
       renderHost();
     } else {
-      const c = bootData.card ? bootData : (load(K_CARD) || {});
-      if (c.card || c.nums) { state.card = c.card || c.nums; state.marks = c.marks || Array(9).fill(false); }
-      else { state.card = newNums(); state.marks = Array(9).fill(false); }
-      persist(); renderPlayer();
+      // ทุกครั้งที่โหลดหน้า (รวมถึงรีเฟรช) จะได้การ์ดใหม่และล้างเครื่องหมายทั้งหมด
+      state.card = newNums(); state.marks = Array(9).fill(false);
+      renderPlayer();
     }
   }
   const start = d => { bootData = d || {}; route(); addEventListener('hashchange', () => { bootData = {}; route(); }); };
