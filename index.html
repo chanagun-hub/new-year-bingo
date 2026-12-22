@@ -61,8 +61,8 @@
   }
   button.act.ghost{background:transparent;color:var(--ink);border:2px solid rgba(255,255,255,.35)}
   button.act:disabled{opacity:.4;cursor:default}
-  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
-  .n{padding:8px 0;text-align:center;border-radius:8px;background:rgba(255,255,255,.08);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:14px}
+  .n{padding:6px 0;font-size:.85rem;text-align:center;border-radius:6px;background:rgba(255,255,255,.08);font-weight:600}
   .n.hit{background:var(--gold);color:#3a2200}
   .qrbox{margin-top:22px;background:rgba(255,255,255,.06);border-radius:18px;padding:16px;text-align:center}
   .qrbox label{display:block;font-size:.85rem;opacity:.85;margin-bottom:6px;text-align:left}
@@ -81,7 +81,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (() => {
-  const MAX = 30;                       // ช่วงเลข 1..MAX
+  const MAX = 50;                       // ช่วงเลข 1..MAX
   const K_CARD = 'bingo-card-v1', K_HOST = 'bingo-host-v1';
   const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const app = document.getElementById('app');
